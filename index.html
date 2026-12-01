@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borang Meja &amp; Kerusi Sesi 2027 | SK Langkawi</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1d2433;--mut:#667085;--line:#e2e6ef;--pri:#1f6feb;--ok:#117a45;--okbg:#e4f6ec;--bad:#b42318;--badbg:#fdecea;--warn:#8a5a00;--warnbg:#fff4d6}
+@media (prefers-color-scheme:dark){:root{--bg:#12151c;--card:#1b2029;--ink:#e8ecf4;--mut:#9aa4b6;--line:#2c3441;--pri:#6ea8ff;--ok:#5fd397;--okbg:#12301f;--bad:#ff8f84;--badbg:#3a1a17;--warn:#f2c14e;--warnbg:#3a2f10}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:16px}
+h1{font-size:1.3rem;margin:8px 0 2px}
+.sub{color:var(--mut);margin:0 0 14px;font-size:.92rem}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+label:first-child{margin-top:0}
+small.h{display:block;color:var(--mut);font-weight:400;font-size:.85rem}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri);outline-offset:1px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.btn{display:block;width:100%;padding:13px;border:0;border-radius:10px;background:var(--pri);color:#fff;font:inherit;font-weight:700;cursor:pointer;margin-top:14px}
+.btn.sec{background:transparent;color:var(--pri);border:1px solid var(--pri);margin-top:8px}
+.btn:disabled{opacity:.5}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+.pill{border-radius:10px;padding:10px 12px;font-weight:600;font-size:.95rem}
+.pill span{display:block;font-weight:400;font-size:.8rem;opacity:.85}
+.ok{background:var(--okbg);color:var(--ok)}.bad{background:var(--badbg);color:var(--bad)}.warn{background:var(--warnbg);color:var(--warn)}.na{background:var(--bg);color:var(--mut);border:1px dashed var(--line)}
+.msg{padding:10px 12px;border-radius:10px;margin-top:12px;font-size:.92rem}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+.scroll{overflow-x:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:99px;font-size:.78rem;font-weight:700}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
+.stat b{display:block;font-size:1.3rem}
+.stat span{font-size:.78rem;color:var(--mut)}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Borang Meja &amp; Kerusi Sesi 2027</h1>
+  <p class="sub" style="margin-top:0">SK Langkawi</p>
+  <p class="sub">Guru kelas isi mengikut <b>enrolmen 2027</b> (naik satu tahun daripada enrolmen 2026). Satu kelas, satu borang. Hantar semula jika ada pembetulan.</p>
+
+  <div class="tabs">
+    <button id="t1" class="on" type="button">Isi Borang</button>
+    <button id="t2" type="button">Rumusan &amp; Muat Turun</button>
+  </div>
+
+  <section id="p1">
+    <div class="card">
+      <label for="kelas">Kelas 2027
+        <small class="h">Dalam kurungan: kelas asal pada 2026.</small></label>
+      <select id="kelas"></select>
+      <div id="lainWrap" class="hide">
+        <label for="lain">Nama kelas</label>
+        <input id="lain" type="text" placeholder="Contoh: 1 Aktif">
+      </div>
+
+      <label for="guru">Nama guru kelas</label>
+      <input id="guru" type="text" autocomplete="name">
+
+      <label for="enT">Enrolmen murid 2027 (jumlah)</label>
+      <input id="enT" type="number" min="0" inputmode="numeric">
+
+      <div class="row">
+        <div>
+          <label for="meja">Meja murid ada</label>
+          <input id="meja" type="number" min="0" inputmode="numeric">
+        </div>
+        <div>
+          <label for="kerusi">Kerusi murid ada</label>
+          <input id="kerusi" type="number" min="0" inputmode="numeric">
+        </div>
+      </div>
+
+      <div class="res" id="res"></div>
+
+      <label for="cat">Catatan <small class="h">Pilihan: rosak, perlu baiki, pinjam dari kelas lain, dll.</small></label>
+      <textarea id="cat" rows="3"></textarea>
+
+      <button class="btn" id="hantar" type="button">Hantar</button>
+      <button class="btn sec" id="salin" type="button">Salin jawapan (untuk WhatsApp)</button>
+      <div id="msg" class="msg hide"></div>
+    </div>
+  </section>
+
+  <section id="p2" class="hide">
+    <div class="card">
+      <div class="stats" id="stats"></div>
+      <h2 style="font-size:1.05rem;margin:0 0 2px">Muat turun</h2>
+      <p class="sub" style="margin:0">Data bilangan meja &amp; kerusi semua kelas, dan rumusan, dalam fail CSV (boleh buka dengan Excel).</p>
+      <div class="row">
+        <button class="btn" id="dlData" type="button">⬇ Muat turun data (CSV)</button>
+        <button class="btn" id="dlRum" type="button">⬇ Muat turun rumusan (CSV)</button>
+      </div>
+      <button class="btn sec" id="tunjukRum" type="button">📋 Lihat rumusan</button>
+      <div id="rumBox" class="hide" style="margin-top:12px">
+        <h2 style="font-size:1.05rem;margin:0 0 6px">Rumusan keseluruhan</h2>
+        <div class="scroll"><table id="tblTahun"></table></div>
+        <pre id="rumTeks" style="white-space:pre-wrap;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:.9rem;margin:10px 0 0"></pre>
+        <button class="btn sec" id="salinRum" type="button">Salin rumusan (WhatsApp)</button>
+      </div>
+      <div id="msg2" class="msg hide"></div>
+      <h2 style="font-size:1.05rem;margin:16px 0 6px">Senarai kelas</h2>
+      <div class="scroll"><table id="tbl"></table></div>
+      <p class="sub" id="dbnote" style="margin-top:10px"></p>
+    </div>
+  </section>
+</div>
+
+<script>
+// Senarai kelas 2027 = kelas 2026 naik satu tahun. Tahun 6 (2026) keluar; Tahun 1 (2027) murid baharu.
+var KELAS = [
+  {id:"1 Aspirasi",asal:"Tahun 1 baharu"},{id:"1 Amanah",asal:"Tahun 1 baharu"},{id:"1 Arif",asal:"Tahun 1 baharu"},
+  {id:"2 Aspirasi",asal:"1 Aspirasi"},{id:"2 Amanah",asal:"1 Amanah"},{id:"2 Arif",asal:"1 Arif"},
+  {id:"3 Aspirasi",asal:"2 Aspirasi"},{id:"3 Amanah",asal:"2 Amanah"},{id:"3 Arif",asal:"2 Arif"},
+  {id:"4 Aspirasi",asal:"3 Aspirasi"},{id:"4 Amanah",asal:"3 Amanah"},{id:"4 Arif",asal:"3 Arif"},
+  {id:"5 Aspirasi",asal:"4 Aspirasi"},{id:"5 Amanah",asal:"4 Amanah"},{id:"5 Arif",asal:"4 Arif"},{id:"5 Aktif",asal:"4 Aktif"},
+  {id:"6 Aspirasi",asal:"5 Aspirasi"},{id:"6 Amanah",asal:"5 Amanah"},{id:"6 Arif",asal:"5 Arif"}
+];
+var LAIN = "__lain";
+var $ = function(i){return document.getElementById(i)};
+var rows = {};
+var SB_URL="https://pqydwortuesdwaklnyeg.supabase.co", SB_KEY="sb_publishable_Imcgl-NSl6JjvvGlW2bzjA_K2m4HpaC";
+function SB_H(prefer){ var h={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Content-Type":"application/json"}; if(prefer) h.Prefer=prefer; return h; }
+
+// pilihan kelas
+(function(){
+  var s = $("kelas");
+  var o = document.createElement("option"); o.value=""; o.textContent="— Pilih kelas —"; s.appendChild(o);
+  var tahun = null, g = null;
+  KELAS.forEach(function(k){
+    var t = k.id.charAt(0);
+    if(t!==tahun){ tahun=t; g=document.createElement("optgroup"); g.label="Tahun "+t; s.appendChild(g); }
+    var op=document.createElement("option"); op.value=k.id; op.textContent=k.id+" ("+k.asal+")"; g.appendChild(op);
+  });
+  var og=document.createElement("optgroup"); og.label="Lain-lain"; var ol=document.createElement("option"); ol.value=LAIN; ol.textContent="Kelas lain (taip sendiri)"; og.appendChild(ol); s.appendChild(og);
+})();
+
+function num(v){ if(v===""||v==null) return null; var n=parseInt(v,10); return isNaN(n)||n<0?null:n; }
+function enrol(){ return num($("enT").value); }
+function nama(){ var v=$("kelas").value; return v===LAIN?$("lain").value.trim():v; }
+function status(ada,en){
+  if(ada===null||en===null) return {k:"na",t:"–",s:"belum lengkap"};
+  var d=ada-en;
+  if(d===0) return {k:"ok",t:"Cukup ✅",s:"tepat "+en};
+  if(d>0) return {k:"warn",t:"Lebih "+d,s:"ada "+ada+" / perlu "+en};
+  return {k:"bad",t:"Kurang "+(-d),s:"ada "+ada+" / perlu "+en};
+}
+function kira(){
+  var en=enrol(), m=status(num($("meja").value),en), k=status(num($("kerusi").value),en);
+  $("res").innerHTML="";
+  [["Meja",m],["Kerusi",k]].forEach(function(x){
+    var d=document.createElement("div"); d.className="pill "+x[1].k;
+    d.textContent=x[0]+": "+x[1].t;
+    var s=document.createElement("span"); s.textContent=x[1].s; d.appendChild(s);
+    $("res").appendChild(d);
+  });
+}
+["enT","meja","kerusi"].forEach(function(i){ $(i).addEventListener("input",kira); });
+$("kelas").addEventListener("change",function(){
+  $("lainWrap").classList.toggle("hide",$("kelas").value!==LAIN);
+  var r=rows[nama()]; if(r) isi(r);
+});
+function isi(r){
+  $("guru").value=r.guru||""; $("enT").value=r.enT==null?"":r.enT; $("meja").value=r.meja==null?"":r.meja; $("kerusi").value=r.kerusi==null?"":r.kerusi; $("cat").value=r.cat||"";
+  kira(); tunjuk("ok","Data sedia ada dimuatkan. Ubah dan hantar semula jika perlu.");
+}
+function tunjuk(k,t){ var m=$("msg"); m.className="msg "+k; m.textContent=t; }
+function data(){
+  return {kelas:nama(),guru:$("guru").value.trim(),enT:enrol(),meja:num($("meja").value),kerusi:num($("kerusi").value),cat:$("cat").value.trim(),ts:new Date().toISOString()};
+}
+function sah(d){
+  if(!d.kelas) return "Sila pilih / taip kelas.";
+  if(!d.guru) return "Sila isi nama guru kelas.";
+  if(d.enT===null) return "Sila isi enrolmen 2027.";
+  if(d.meja===null||d.kerusi===null) return "Sila isi bilangan meja dan kerusi.";
+  return "";
+}
+function teks(d){
+  var m=status(d.meja,d.enT), k=status(d.kerusi,d.enT);
+  return "Meja & Kerusi 2027\nKelas: "+d.kelas+"\nGuru: "+d.guru+"\nEnrolmen 2027: "+d.enT+
+    "\nMeja: "+d.meja+" – "+m.t+"\nKerusi: "+d.kerusi+" – "+k.t+(d.cat?"\nCatatan: "+d.cat:"");
+}
+$("salin").addEventListener("click",function(){
+  var d=data(), e=sah(d); if(e){tunjuk("bad",e);return;}
+  var t=teks(d);
+  try{ navigator.clipboard.writeText(t).then(function(){tunjuk("ok","Disalin. Tampal dalam WhatsApp.");},function(){manual(t);}); }catch(x){ manual(t); }
+});
+function manual(t){ $("cat").value=$("cat").value; tunjuk("warn","Salin manual:\n"+t); $("msg").style.whiteSpace="pre-line"; }
+$("hantar").addEventListener("click",async function(){
+  var d=data(), e=sah(d); if(e){tunjuk("bad",e);return;}
+  $("hantar").disabled=true;
+  try{
+    var r=await fetch(SB_URL+"/rest/v1/mk2027_borang?on_conflict=kelas",{method:"POST",headers:SB_H("resolution=merge-duplicates,return=minimal"),
+      body:JSON.stringify({kelas:d.kelas,guru:d.guru,en_t:d.enT,meja:d.meja,kerusi:d.kerusi,catatan:d.cat||null,updated_at:new Date().toISOString()})});
+    if(!r.ok) throw new Error(r.status);
+    rows[d.kelas]=d; tunjuk("ok","Berjaya dihantar untuk kelas "+d.kelas+". Terima kasih!"); render();
+  }catch(x){ tunjuk("bad","Gagal menghantar. Semak sambungan internet dan cuba lagi, atau guna butang Salin."); }
+  $("hantar").disabled=false;
+});
+
+// ringkasan
+function render(){
+  var senarai=KELAS.map(function(k){return k.id;});
+  Object.keys(rows).forEach(function(k){ if(senarai.indexOf(k)<0) senarai.push(k); });
+  var t=$("tbl"); t.innerHTML="";
+  var h=t.insertRow(); ["Kelas","Enrol","Meja","Kerusi","Status"].forEach(function(x){var c=document.createElement("th");c.textContent=x;h.appendChild(c);});
+  var siap=0,cukup=0;
+  senarai.forEach(function(id){
+    var r=rows[id], tr=t.insertRow(); tr.insertCell().textContent=id;
+    if(!r){ for(var i=0;i<3;i++) tr.insertCell().textContent="–"; var c=tr.insertCell(); var s=document.createElement("span"); s.className="tag na"; s.textContent="Belum isi"; c.appendChild(s); return; }
+    siap++;
+    tr.insertCell().textContent=r.enT; tr.insertCell().textContent=r.meja; tr.insertCell().textContent=r.kerusi;
+    var m=status(r.meja,r.enT), k=status(r.kerusi,r.enT), ok=(m.k==="ok"||m.k==="warn")&&(k.k==="ok"||k.k==="warn");
+    if(ok) cukup++;
+    var c=tr.insertCell(), s=document.createElement("span");
+    s.className="tag "+(ok?"ok":"bad");
+    s.textContent=ok?"Cukup":("M "+(m.k==="bad"?"-"+(r.enT-r.meja):"✓")+" / K "+(k.k==="bad"?"-"+(r.enT-r.kerusi):"✓"));
+    c.appendChild(s);
+  });
+  $("stats").innerHTML="";
+  [[senarai.length,"Kelas"],[siap,"Sudah isi"],[cukup,"Cukup"]].forEach(function(x){
+    var d=document.createElement("div"); d.className="stat"; var b=document.createElement("b"); b.textContent=x[0]; var s=document.createElement("span"); s.textContent=x[1]; d.appendChild(b); d.appendChild(s); $("stats").appendChild(d);
+  });
+}
+// ===== rumusan & muat turun =====
+function susun(){
+  var ids=KELAS.map(function(k){return k.id;});
+  Object.keys(rows).forEach(function(k){ if(ids.indexOf(k)<0) ids.push(k); });
+  return ids;
+}
+function kiraRum(){
+  var ids=susun(), tahun={}, tot={kelas:ids.length,isi:0,en:0,meja:0,kerusi:0,kM:0,kK:0,lM:0,lK:0}, kurang=[], belum=[];
+  ids.forEach(function(id){
+    var r=rows[id]; if(!r){belum.push(id);return;}
+    var t="Tahun "+id.charAt(0), a=tahun[t]=tahun[t]||{kelas:0,en:0,meja:0,kerusi:0,kM:0,kK:0,lM:0,lK:0};
+    var dm=r.meja-r.enT, dk=r.kerusi-r.enT;
+    [a,tot].forEach(function(x){ x.en+=r.enT; x.meja+=r.meja; x.kerusi+=r.kerusi; if(dm<0)x.kM-=dm; else x.lM+=dm; if(dk<0)x.kK-=dk; else x.lK+=dk; });
+    a.kelas++; tot.isi++;
+    if(dm<0||dk<0) kurang.push(id+" (meja "+(dm<0?"kurang "+(-dm):"cukup")+", kerusi "+(dk<0?"kurang "+(-dk):"cukup")+")");
+  });
+  return {ids:ids,tahun:tahun,tot:tot,kurang:kurang,belum:belum};
+}
+function teksRum(R){
+  var t=R.tot, L=[];
+  L.push("RUMUSAN MEJA & KERUSI SESI 2027");
+  L.push("Kelas sudah isi: "+t.isi+" / "+t.kelas);
+  L.push("Jumlah enrolmen 2027: "+t.en);
+  L.push("Meja ada: "+t.meja+" | Kerusi ada: "+t.kerusi);
+  L.push("Kekurangan meja: "+t.kM+" | Kekurangan kerusi: "+t.kK);
+  L.push("Lebihan meja: "+t.lM+" | Lebihan kerusi: "+t.lK);
+  L.push("");
+  L.push(R.kurang.length?"Kelas kurang meja/kerusi:\n- "+R.kurang.join("\n- "):"Tiada kelas yang kekurangan (daripada yang sudah isi).");
+  if(R.belum.length){ L.push(""); L.push("Belum isi: "+R.belum.join(", ")); }
+  return L.join("\n");
+}
+function renderRum(){
+  var R=kiraRum(), t=$("tblTahun"); t.innerHTML="";
+  var h=t.insertRow(); ["Tahun","Kelas","Enrol","Meja","Kerusi","Kurang M","Kurang K","Lebih M","Lebih K"].forEach(function(x){var c=document.createElement("th");c.textContent=x;h.appendChild(c);});
+  function baris(n,a){ var tr=t.insertRow(); [n,a.kelas==null?"":a.kelas,a.en,a.meja,a.kerusi,a.kM,a.kK,a.lM,a.lK].forEach(function(v){tr.insertCell().textContent=v;}); return tr; }
+  Object.keys(R.tahun).sort().forEach(function(k){ baris(k,R.tahun[k]); });
+  var tr=baris("Jumlah",R.tot); tr.style.fontWeight="700"; tr.cells[1].textContent=R.tot.isi;
+  $("rumTeks").textContent=teksRum(R);
+  return R;
+}
+function csv(rowsArr){
+  return "\ufeff"+rowsArr.map(function(r){
+    return r.map(function(v){ v=(v==null?"":String(v)); if(/^[=+\-@]/.test(v)) v="'"+v; return '"'+v.replace(/"/g,'""')+'"'; }).join(",");
+  }).join("\r\n");
+}
+function mesej2(k,t){ var m=$("msg2"); m.className="msg "+k; m.textContent=t; }
+function simpan(nama,isi){
+  try{
+    var b=new Blob([isi],{type:"text/csv;charset=utf-8"}), u=URL.createObjectURL(b), a=document.createElement("a");
+    a.href=u; a.download=nama; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){URL.revokeObjectURL(u);},2000); mesej2("ok","Fail dimuat turun: "+nama);
+  }catch(e){ mesej2("bad","Muat turun gagal."); }
+}
+var tarikh=new Date().toISOString().slice(0,10);
+$("dlData").addEventListener("click",function(){
+  var ids=susun().filter(function(i){return rows[i];});
+  if(!ids.length){mesej2("warn","Belum ada data untuk dimuat turun.");return;}
+  var a=[["Kelas 2027","Guru kelas","Jumlah Enrolmen","Meja Ada","Kerusi Ada","Kurang/Lebih Meja","Kurang/Lebih Kerusi","Status Meja","Status Kerusi","Catatan","Dihantar"]];
+  ids.forEach(function(i){ var r=rows[i]; a.push([r.kelas,r.guru,r.enT,r.meja,r.kerusi,r.meja-r.enT,r.kerusi-r.enT,status(r.meja,r.enT).t,status(r.kerusi,r.enT).t,r.cat,r.ts]); });
+  simpan("data-meja-kerusi-2027-"+tarikh+".csv",csv(a));
+});
+$("dlRum").addEventListener("click",function(){
+  var R=kiraRum();
+  if(!R.tot.isi){mesej2("warn","Belum ada data untuk dirumus.");return;}
+  var a=[["Tahun","Bil. kelas diisi","Enrolmen","Meja ada","Kerusi ada","Kekurangan meja","Kekurangan kerusi","Lebihan meja","Lebihan kerusi"]];
+  Object.keys(R.tahun).sort().forEach(function(k){ var x=R.tahun[k]; a.push([k,x.kelas,x.en,x.meja,x.kerusi,x.kM,x.kK,x.lM,x.lK]); });
+  var t=R.tot; a.push(["JUMLAH",t.isi,t.en,t.meja,t.kerusi,t.kM,t.kK,t.lM,t.lK]);
+  a.push([]); a.push(["Kelas kurang meja/kerusi"]); R.kurang.forEach(function(x){a.push([x]);});
+  a.push([]); a.push(["Belum isi"]); R.belum.forEach(function(x){a.push([x]);});
+  simpan("rumusan-meja-kerusi-2027-"+tarikh+".csv",csv(a));
+});
+$("tunjukRum").addEventListener("click",function(){
+  var b=$("rumBox"), buka=b.classList.contains("hide");
+  b.classList.toggle("hide",!buka); $("tunjukRum").textContent=buka?"Tutup rumusan":"📋 Lihat rumusan"; if(buka) renderRum();
+});
+$("salinRum").addEventListener("click",function(){
+  var t=teksRum(kiraRum());
+  try{ navigator.clipboard.writeText(t).then(function(){mesej2("ok","Rumusan disalin.");},function(){mesej2("warn","Salin manual daripada kotak rumusan.");}); }catch(x){ mesej2("warn","Salin manual daripada kotak rumusan."); }
+});
+
+function muat(list){
+  rows={};
+  list.forEach(function(v){ rows[v.kelas]={kelas:v.kelas,guru:v.guru,enT:v.en_t,meja:v.meja,kerusi:v.kerusi,cat:v.catatan||"",ts:v.updated_at}; });
+  render();
+  if(!$("rumBox").classList.contains("hide")) renderRum();
+}
+async function ambil(){
+  try{
+    var r=await fetch(SB_URL+"/rest/v1/mk2027_borang?select=*&order=kelas",{headers:SB_H()});
+    if(!r.ok) throw new Error(r.status);
+    muat(await r.json()); $("dbnote").textContent="Data dikemas kini "+new Date().toLocaleTimeString("ms-MY")+". Dikemas kini automatik setiap 30 saat.";
+  }catch(e){ $("dbnote").textContent="Gagal memuat data. Semak sambungan internet."; }
+}
+$("t1").onclick=function(){ $("p1").classList.remove("hide");$("p2").classList.add("hide");$("t1").classList.add("on");$("t2").classList.remove("on"); };
+$("t2").onclick=function(){ $("p2").classList.remove("hide");$("p1").classList.add("hide");$("t2").classList.add("on");$("t1").classList.remove("on"); render(); };
+kira(); render();
+$("dbnote").textContent="Menyambung…";
+ambil(); setInterval(ambil,30000);
+$("kelas").addEventListener("change",function(){ if(rows[nama()]) isi(rows[nama()]); });
+</script>
+</body>
+</html>
