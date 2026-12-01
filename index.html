@@ -56,8 +56,7 @@ th:first-child,td:first-child{text-align:left}
 
   <section id="p1">
     <div class="card">
-      <label for="kelas">Kelas 2027
-        <small class="h">Dalam kurungan: kelas asal pada 2026.</small></label>
+      <label for="kelas">Kelas 2027</label>
       <select id="kelas"></select>
       <div id="lainWrap" class="hide">
         <label for="lain">Nama kelas</label>
@@ -140,7 +139,7 @@ function SB_H(prefer){ var h={apikey:SB_KEY,Authorization:"Bearer "+SB_KEY,"Cont
   KELAS.forEach(function(k){
     var t = k.id.charAt(0);
     if(t!==tahun){ tahun=t; g=document.createElement("optgroup"); g.label="Tahun "+t; s.appendChild(g); }
-    var op=document.createElement("option"); op.value=k.id; op.textContent=k.id+" ("+k.asal+")"; g.appendChild(op);
+    var op=document.createElement("option"); op.value=k.id; op.textContent=k.id; g.appendChild(op);
   });
   var og=document.createElement("optgroup"); og.label="Lain-lain"; var ol=document.createElement("option"); ol.value=LAIN; ol.textContent="Kelas lain (taip sendiri)"; og.appendChild(ol); s.appendChild(og);
 })();
